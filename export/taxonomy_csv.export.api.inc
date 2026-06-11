@@ -562,8 +562,7 @@ function taxonomy_csv_term_export($term, $options, &$terms_list = array(), $dupl
     'msg' => array(),
   );
 
-  // Only count check because term and options are already checked.
-  if (count($term)) {
+  if (!empty($term)) {
     switch ($options['export_format']) {
       case TAXONOMY_CSV_FORMAT_FLAT:
         $result['line'][] = $term->name;
